@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Struk Pembayaran</title>
+    <style>
+        body { font-family: 'Courier New', monospace; width: 58mm; font-size: 12px; margin: 0; padding: 10px; }
+        .center { text-align: center; }
+        .line { border-top: 1px dashed #000; margin: 5px 0; }
+        table { width: 100%; }
+        .right { text-align: right; }
+    </style>
+</head>
+<body>
+    <div class="center">
+        <b id="toko">Nama Toko</b><br>
+        <span id="alamat">Alamat</span><br>
+        <span id="telp">Telp</span>
+    </div>
+    <div class="line"></div>
+    ID: <span id="id"></span><br>
+    Tgl: <span id="tgl"></span>
+    <div class="line"></div>
+    <table id="tabel-produk">
+        </table>
+    <div class="line"></div>
+    <table>
+        <tr><td>TOTAL</td><td class="right" id="total">0</td></tr>
+        <tr><td>TUNAI</td><td class="right" id="tunai">0</td></tr>
+        <tr><td>KEMBALI</td><td class="right" id="kembali">0</td></tr>
+    </table>
+    <div class="center" style="margin-top:10px;">Terima Kasih!</div>
+
+    <script>
+        // Mengambil data dari URL browser
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        document.getElementById('toko').innerText = urlParams.get('nama_toko');
+        document.getElementById('alamat').innerText = urlParams.get('alamat_toko');
+        document.getElementById('telp').innerText = urlParams.get('telp_toko');
+        document.getElementById('id').innerText = urlParams.get('id_transaksi');
+        document.getElementById('tgl').innerText = urlParams.get('tanggal');
+        document.getElementById('total').innerText = urlParams.get('total');
+        document.getElementById('tunai').innerText = urlParams.get('tunai');
+        document.getElementById('kembali').innerText = urlParams.get('kembali');
+
+        // Memecah list produk yang dikirim AppSheet (biasanya dipisah koma)
+        const produk = urlParams.get('nama_produk').split(',');
+        const qty = urlParams.get('qty').split(',');
+        const harga = urlParams.get('sub_total').split(',');
+
+        const tabel = document.getElementById('tabel-produk');
+        produk.forEach((item, i) => {
+            let row = `<tr><td>${item} (x${qty[i]})</td><td class="right">${harga[i]}</td></tr>`;
+            tabel.innerHTML += row;
+        });
+
+        // Langsung buka jendela print
+        window.print();
+    </script>
+</body>
+</html>
